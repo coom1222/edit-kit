@@ -1,0 +1,42 @@
+{
+  "description": "모든 프리셋의 기본값. 개별 프리셋은 다른 값만 적는다.",
+  "canvas": { "width": 1920, "height": 1080, "fps": 30, "background": "#0C0F16" },
+  "header": {
+    "enabled": true, "height": 84, "background": "#111622", "line": "#232B3B",
+    "accent": "#E5C07B", "badge_size": 24, "separator": "#374155",
+    "title_color": "#F1F5F9", "title_size": 28,
+    "legend": true, "legend_size": 19, "legend_color": "#94A3B8"
+  },
+  "viewport": {
+    "y0": 104, "y1": 844, "max_width": 1360, "max_height": 740, "border": "#2C364A",
+    "small_source": { "below_width": 0, "max_width": 1184, "max_height": 666, "unsharp": true }
+  },
+  "subtitle_bar": { "y": 860, "height": 220, "background": "#0E121B", "line": "#1E2636", "font_size": 44 },
+  "roles": [{ "id": "SPEAKER", "label": "화자", "color": "#FFFFFF", "color_name": "흰색", "prefix": "" }],
+  "title_card": {
+    "duration": 2.4, "fade": 0.35, "background": "#0F1420", "accent": "#E5C07B", "line": "#303C54",
+    "headline_size": 66, "headline_color": "#FFFFFF", "subnote_color": "#BAC6DA", "footer": "", "footer_color": "#64748B"
+  },
+  "audio": { "lufs": -16, "true_peak": -1.5, "lra": 11 },
+  "subtitle_limits": {
+    "default": { "max_line_chars": 42, "max_lines": 2, "max_cps": 20, "min_sec": 0.8, "max_sec": 5.8 },
+    "ko": { "max_line_chars": 16, "max_lines": 2, "max_cps": 12, "min_sec": 0.8, "max_sec": 5.8 }
+  },
+  "cut_rules": {
+    "silence_db": -38, "max_silence_sec": 1.2, "max_quiet_action_sec": 4.0,
+    "pad_before_sec": 0.2, "pad_after_sec": 0.35, "min_cut_sec": 2.0, "max_cut_sec": 90
+  },
+  "replacements": [],
+  "fonts": {
+    "bold": {
+      "windows": ["C:/Windows/Fonts/malgunbd.ttf", "C:/Windows/Fonts/NotoSansKR-VF.ttf"],
+      "macos": ["/System/Library/Fonts/AppleSDGothicNeo.ttc"],
+      "linux": ["/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf"]
+    },
+    "regular": {
+      "windows": ["C:/Windows/Fonts/malgun.ttf"],
+      "macos": ["/System/Library/Fonts/AppleSDGothicNeo.ttc"],
+      "linux": ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"]
+    }
+  }
+}

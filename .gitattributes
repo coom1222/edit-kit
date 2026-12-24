@@ -1,0 +1,31 @@
+# Normalize line endings across macOS (zsh) and Windows (PowerShell 5.1)
+* text=auto eol=lf
+
+# Shell scripts: always LF
+*.sh text eol=lf
+
+# Windows scripts: always CRLF for PowerShell 5.1 / cmd compatibility
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source, docs, subtitles, timelines: always LF (UTF-8 without BOM)
+*.md text eol=lf
+*.json text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.swift text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.srt text eol=lf
+*.fcpxml text eol=lf
+*.ipynb text eol=lf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary

@@ -1,0 +1,11 @@
+{
+  "description": "타로·상담 화면. 카드가 가리지 않게 영상을 줄여 넣고 하단 전용 자막바를 쓴다.",
+  "viewport": { "small_source": { "below_width": 800 } },
+  "roles": [
+    { "id": "READER", "label": "타로", "color": "#FFFFFF", "color_name": "흰색", "prefix": "" },
+    { "id": "CLIENT", "label": "내담자", "color": "#7DD3FC", "color_name": "하늘", "prefix": "— " },
+    { "id": "GUEST", "label": "관전자", "color": "#FDE68A", "color_name": "노랑", "prefix": "— " }
+  ],
+  "title_card": { "footer": "타로 상담 하이라이트" },
+  "replacements": [["오브완즈", "오브 완드"], ["완두가", "완드가"], ["완두라", "완드라"], ["완즈", "완드"]]
+}

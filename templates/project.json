@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "name": "프로젝트 이름",
+  "preset": "plain_talk",
+  "language": "ko",
+  "sources": [
+    {
+      "id": "clip1",
+      "path": "01_source/original.mp4",
+      "badge": "EP.01",
+      "title": "영상 제목",
+      "title_card": null
+    }
+  ],
+  "speaker_map": {},
+  "replacements": [],
+  "asr": { "engine": "auto", "model": "turbo", "speakers": 0 },
+  "outputs": [{ "id": "main", "file": "main_final.mp4" }],
+  "overrides": {}
+}

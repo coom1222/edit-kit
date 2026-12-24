@@ -1,0 +1,10 @@
+# 필수
+Pillow>=10
+# MCP 서버를 쓸 때 (1.x FastMCP, 2.x MCPServer 둘 다 지원)
+mcp>=1.2
+# 전사(ASR): 둘 중 하나. GPU가 있으면 faster-whisper, 없거나 모델 허브가 막혀 있으면 sherpa-onnx
+sherpa-onnx>=1.10
+numpy
+# faster-whisper
+# 테스트
+pytest

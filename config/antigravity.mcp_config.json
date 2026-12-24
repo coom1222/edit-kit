@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "edit-kit": {
+      "command": "C:\\Projects\\edit-kit\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Projects\\edit-kit\\mcp_server.py"],
+      "env": {
+        "EDIT_KIT_ROOT": "C:\\edit_projects",
+        "EDIT_KIT_MEDIA_ROOTS": "C:\\Users\\me\\Videos;D:\\media"
+      }
+    }
+  }
+}

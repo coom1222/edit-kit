@@ -1,0 +1,7 @@
+{
+  "description": "한 사람이 말하는 영상·강의·브이로그. 원본을 화면 전체에 두고 자막만 아래에 얹는다.",
+  "header": { "enabled": false },
+  "viewport": { "y0": 0, "y1": 1080, "max_width": 1920, "max_height": 1080, "border": null },
+  "subtitle_bar": { "y": 840, "height": 200, "background": null, "line": null, "font_size": 46 },
+  "cut_rules": { "max_silence_sec": 0.9, "max_quiet_action_sec": 3.0, "max_cut_sec": 60 }
+}

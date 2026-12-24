@@ -1,0 +1,14 @@
+{
+  "description": "진행자와 출연자가 대화하는 팟캐스트·인터뷰. 헤더와 역할별 자막색을 쓰고 화면을 조금 더 크게 둔다.",
+  "canvas": { "background": "#101312" },
+  "header": { "height": 72, "background": "#161B19", "line": "#2A332F", "accent": "#6EE7B7" },
+  "viewport": { "y0": 84, "y1": 876, "max_width": 1408, "max_height": 792, "border": "#2A332F" },
+  "subtitle_bar": { "y": 888, "height": 192, "background": "#121615", "line": "#232B28", "font_size": 42 },
+  "roles": [
+    { "id": "HOST", "label": "진행자", "color": "#FFFFFF", "color_name": "흰색", "prefix": "" },
+    { "id": "GUEST", "label": "출연자", "color": "#A7F3D0", "color_name": "연두", "prefix": "— " },
+    { "id": "GUEST2", "label": "출연자 2", "color": "#FDE68A", "color_name": "노랑", "prefix": "— " }
+  ],
+  "title_card": { "background": "#101312", "accent": "#6EE7B7", "line": "#2A332F" },
+  "cut_rules": { "max_silence_sec": 1.5, "max_cut_sec": 120 }
+}

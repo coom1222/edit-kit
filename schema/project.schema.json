@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edit_kit project.json",
+  "description": "영상 편집 작업 한 건의 전체 설정. 경로는 모두 프로젝트 폴더 기준 상대 경로.",
+  "type": "object",
+  "required": ["schema_version", "name", "preset", "language", "sources", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "enum": ["1.0"] },
+    "name": { "type": "string", "pattern": "\\S" },
+    "preset": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "presets/<이름>.json" },
+    "language": { "type": "string", "pattern": "^[a-z]{2}$", "description": "말하는 언어" },
+    "subtitle_language": { "type": "string", "pattern": "^[a-z]{2}$", "description": "자막 언어. language와 다르면 transcript 세그먼트의 text_<언어>를 쓴다" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "path": { "type": "string", "pattern": "^01_source/[^/\\\\]+$" },
+          "original_name": { "type": "string" },
+          "badge": { "type": "string", "description": "헤더 왼쪽 라벨. 예: EP.01  속마음 타로" },
+          "title": { "type": "string", "description": "헤더 제목" },
+          "title_card": {
+            "type": ["object", "null"],
+            "description": "있으면 이 원본의 첫 컷 앞에 전환 카드를 넣는다",
+            "required": ["headline"],
+            "additionalProperties": false,
+            "properties": {
+              "eyebrow": { "type": "string" },
+              "headline": { "type": "string" },
+              "subnote": { "type": "string" },
+              "duration": { "type": "number" }
+            }
+          },
+          "duration_sec": { "type": "number" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" },
+          "fps": { "type": "number" }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "description": "프리셋 역할의 이름·색을 이 영상에서만 바꾸거나 역할을 추가",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "color_name": { "type": "string" },
+          "prefix": { "type": "string" }
+        }
+      }
+    },
+    "speaker_map": {
+      "type": "object",
+      "description": "전사 결과의 화자 이름 -> 역할 id. 예: SPEAKER_00 -> HOST",
+      "additionalProperties": { "type": "string" }
+    },
+    "replacements": {
+      "type": "array",
+      "description": "[틀린 표기, 바른 표기] 목록. 전사문에 순서대로 적용",
+      "items": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+    },
+    "asr": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "engine": { "enum": ["auto", "faster-whisper", "sherpa"] },
+        "model": { "type": "string", "description": "faster-whisper 모델명 또는 sherpa 모델명(turbo, small)" },
+        "speakers": { "type": "integer", "description": "화자 수. 0이면 화자분리 안 함, -1이면 자동 추정" }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "file": { "type": "string", "pattern": "^[^/\\\\:]+\\.mp4$" },
+          "cuts": { "type": ["array", "null"], "description": "넣을 cut_id 목록. 없으면 선택된 컷 전부", "items": { "type": "string" } },
+          "title_cards": { "type": "boolean", "description": "false면 이 출력에는 원본의 전환 카드를 넣지 않는다" },
+          "rough": { "type": "boolean", "description": "자막 없는 컷본도 03_edit에 저장" }
+        }
+      }
+    },
+    "overrides": { "type": "object", "description": "프리셋 값을 이 영상에서만 덮어쓰기" }
+  }
+}

@@ -1,0 +1,8 @@
+[mcp_servers.edit-kit]
+command = "python3"
+args = ["/Users/me/edit-kit/mcp_server.py"]
+tool_timeout_sec = 120
+
+[mcp_servers.edit-kit.env]
+EDIT_KIT_ROOT = "/Users/me/edit_projects"
+EDIT_KIT_MEDIA_ROOTS = "/Users/me/Movies"
